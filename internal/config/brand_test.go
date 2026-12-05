@@ -79,7 +79,7 @@ func TestEveryPlatformBrandLoads(t *testing.T) {
 	for name, from := range map[string]string{
 		"iamfree":   "IAMFREE <no-reply@iamfree24.com>",
 		"topmember": "IAM TopMember <no-reply@iamtopmember.com>",
-		"affiliate": "IAMFREE Partners <no-reply@iamfree.in>",
+		"affiliate": "IAMFREE Partners <no-reply@iamtopmember-affiliate.com>",
 	} {
 		brands[name] = map[string]any{"From": from, "HTMLLayoutFile": "email/brands/" + name + ".html", "LogoFile": "email/brands/" + name + ".png"}
 	}
