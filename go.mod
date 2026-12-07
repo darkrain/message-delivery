@@ -2,6 +2,8 @@ module github.com/darkrain/message-delivery
 
 go 1.26.0
 
+toolchain go1.27.4
+
 require (
 	github.com/SherClockHolmes/webpush-go v1.4.0
 	github.com/rabbitmq/amqp091-go v1.16.0
