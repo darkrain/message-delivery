@@ -247,8 +247,9 @@ func telegramLocale(value string) string {
 	if index := strings.IndexByte(value, '-'); index >= 0 {
 		value = value[:index]
 	}
-	if value == "ru" {
-		return "ru"
+	switch value {
+	case "ru", "de", "fr", "es":
+		return value
 	}
 	return "en"
 }

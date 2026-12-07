@@ -330,30 +330,54 @@ func (c *Config) setDefaults() {
 // copy. The fallback remains generic so the message-delivery repository does
 // not encode a particular product or brand.
 func (presentation TelegramBotPresentation) WithDefaults() TelegramBotPresentation {
-	presentation.StartTitle = mergeTelegramText(presentation.StartTitle, map[string]string{"en": "Welcome", "ru": "Добро пожаловать"})
+	presentation.StartTitle = mergeTelegramText(presentation.StartTitle, map[string]string{
+		"en": "Welcome",
+		"ru": "Добро пожаловать",
+		"de": "Willkommen",
+		"fr": "Bienvenue",
+		"es": "Bienvenido",
+	})
 	presentation.StartBody = mergeTelegramText(presentation.StartBody, map[string]string{
 		"en": "To connect notifications, open notification settings in the app and select Connect Telegram. If already connected, your connection is unchanged.",
 		"ru": "Чтобы подключить уведомления, откройте настройки уведомлений в приложении и нажмите «Подключить Telegram». Если вы уже подключены, ваша привязка сохранена.",
+		"de": "Um Benachrichtigungen zu verbinden, öffne in der App die Benachrichtigungseinstellungen und wähle „Telegram verbinden“. Ist die Verbindung bereits aktiv, bleibt sie unverändert.",
+		"fr": "Pour activer les notifications, ouvrez les paramètres de notifications dans l’application et sélectionnez Connecter Telegram. Si la connexion existe déjà, elle reste inchangée.",
+		"es": "Para conectar las notificaciones, abre los ajustes de notificaciones en la app y selecciona Conectar Telegram. Si ya estás conectado, tu conexión no cambia.",
 	})
 	presentation.WelcomeTitle = mergeTelegramText(presentation.WelcomeTitle, map[string]string{
 		"en": "Telegram notifications connected",
 		"ru": "Telegram-уведомления подключены",
+		"de": "Telegram-Benachrichtigungen verbunden",
+		"fr": "Notifications Telegram connectées",
+		"es": "Notificaciones de Telegram conectadas",
 	})
 	presentation.WelcomeBody = mergeTelegramText(presentation.WelcomeBody, map[string]string{
 		"en": "We will send important updates here. You can change notification settings in the app at any time.",
 		"ru": "Сюда будут приходить важные обновления. Настройки уведомлений можно изменить в приложении в любое время.",
+		"de": "Wir senden dir hier wichtige Neuigkeiten. Die Benachrichtigungseinstellungen kannst du jederzeit in der App ändern.",
+		"fr": "Nous vous enverrons ici les informations importantes. Vous pouvez modifier les paramètres de notifications dans l’application à tout moment.",
+		"es": "Aquí te enviaremos las novedades importantes. Puedes cambiar los ajustes de notificaciones en la app en cualquier momento.",
 	})
 	presentation.NotificationFallbackTitle = mergeTelegramText(presentation.NotificationFallbackTitle, map[string]string{
 		"en": "New notification",
 		"ru": "Новое уведомление",
+		"de": "Neue Benachrichtigung",
+		"fr": "Nouvelle notification",
+		"es": "Nueva notificación",
 	})
 	presentation.NotificationFooter = mergeTelegramText(presentation.NotificationFooter, map[string]string{
 		"en": "Notification delivery",
 		"ru": "Уведомления",
+		"de": "Benachrichtigungszustellung",
+		"fr": "Envoi des notifications",
+		"es": "Entrega de notificaciones",
 	})
 	presentation.OpenActionLabel = mergeTelegramText(presentation.OpenActionLabel, map[string]string{
 		"en": "Open in app",
 		"ru": "Открыть в приложении",
+		"de": "In der App öffnen",
+		"fr": "Ouvrir dans l’application",
+		"es": "Abrir en la app",
 	})
 	return presentation
 }
