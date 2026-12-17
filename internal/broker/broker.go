@@ -93,6 +93,14 @@ func (b *Broker) Setup() error {
 	); err != nil {
 		return fmt.Errorf("broker: bind queue: %w", err)
 	}
+	if exchange := b.cfg.AuthExchangeName; exchange != "" {
+		if err := ch.ExchangeDeclare(exchange, b.cfg.ExchangeKind, true, false, false, false, nil); err != nil {
+			return fmt.Errorf("broker: declare auth exchange: %w", err)
+		}
+		if err := ch.QueueBind(b.cfg.ConsumeQueue, b.cfg.RoutingKeys.DeliveryRequested, exchange, false, nil); err != nil {
+			return fmt.Errorf("broker: bind auth exchange: %w", err)
+		}
+	}
 	return nil
 }
 
