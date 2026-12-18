@@ -17,7 +17,7 @@ import (
 
 func TestBrandFromLayoutAndEmbeddedLogo(t *testing.T) {
 	brands := map[string]Brand{}
-	for name, from := range map[string]string{"iamfree": "IAMFREE <no-reply@iamfree24.com>", "topmember": "IAM TopMember <no-reply@iamtopmember.com>"} {
+	for name, from := range map[string]string{"iamfree": "IAMFREE <no-reply@iamfree24.com>", "topmember": "IAM TopMember <no-reply@iamtopmember.com>", "affiliate": "IAMFREE Partners <no-reply@iamtopmember-affiliate.com>"} {
 		layout, err := os.ReadFile("../../../templates/email/brands/" + name + ".html")
 		if err != nil {
 			t.Fatal(err)
@@ -25,7 +25,7 @@ func TestBrandFromLayoutAndEmbeddedLogo(t *testing.T) {
 		brands[name] = Brand{From: from, Layout: string(layout), LogoFile: "../../../templates/email/brands/" + name + ".png"}
 	}
 	p := (&SMTP{}).WithBrands("iamfree", brands)
-	for _, name := range []string{"iamfree", "topmember", ""} {
+	for _, name := range []string{"iamfree", "topmember", "affiliate", ""} {
 		selected := name
 		if selected == "" {
 			selected = "iamfree"
@@ -82,8 +82,15 @@ func TestBrandFromLayoutAndEmbeddedLogo(t *testing.T) {
 				t.Fatal(err)
 			}
 			body := string(htmlBytes)
-			if strings.Count(body, "cid:brand-logo.png") != 1 || !strings.Contains(body, "123456") || strings.Contains(body, "iamfree.in") {
+			// iamtopmember-affiliate.com is the partner programme's domain and
+			// nobody else's (theGHub1/docs#286): a letter of another brand must
+			// not name it, and the partners' letter no longer names their former
+			// iamfree.in.
+			if strings.Count(body, "cid:brand-logo.png") != 1 || !strings.Contains(body, "123456") || (selected != "affiliate" && strings.Contains(body, "iamtopmember-affiliate.com")) || strings.Contains(body, "iamfree.in") {
 				t.Fatal("wrong branded body")
+			}
+			if selected == "affiliate" && (strings.Contains(body, "iamfree24.com") || strings.Contains(body, "iamtopmember.com")) {
+				t.Fatal("the partner letter names another brand's site")
 			}
 			if !strings.Contains(body, strings.Split(expected.Address, "@")[1]) {
 				t.Fatal("wrong brand footer")
