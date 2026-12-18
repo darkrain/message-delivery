@@ -93,7 +93,7 @@ func main() {
 		}
 	}()
 
-	go worker.New(orchestrator, deliveries, logger).Run(ctx)
+	go worker.New(orchestrator, deliveries, cfg.Broker.AuthExchangeName, logger).Run(ctx)
 
 	<-ctx.Done()
 	logger.Println("shutting down...")

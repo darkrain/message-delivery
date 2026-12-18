@@ -22,15 +22,16 @@ type Config struct {
 }
 
 type BrokerConfig struct {
-	Host          string            `json:"Host"`
-	User          string            `json:"User"`
-	Password      string            `json:"Password"`
-	PasswordEnv   string            `json:"PasswordEnv"`
-	ExchangeName  string            `json:"ExchangeName"`
-	ExchangeKind  string            `json:"ExchangeKind"`
-	ConsumeQueue  string            `json:"ConsumeQueue"`
-	PrefetchCount int               `json:"PrefetchCount"`
-	RoutingKeys   BrokerRoutingKeys `json:"RoutingKeys"`
+	Host             string            `json:"Host"`
+	User             string            `json:"User"`
+	Password         string            `json:"Password"`
+	PasswordEnv      string            `json:"PasswordEnv"`
+	ExchangeName     string            `json:"ExchangeName"`
+	AuthExchangeName string            `json:"AuthExchangeName"`
+	ExchangeKind     string            `json:"ExchangeKind"`
+	ConsumeQueue     string            `json:"ConsumeQueue"`
+	PrefetchCount    int               `json:"PrefetchCount"`
+	RoutingKeys      BrokerRoutingKeys `json:"RoutingKeys"`
 }
 
 type BrokerRoutingKeys struct {
@@ -384,6 +385,9 @@ func (c *Config) Validate() error {
 	}
 	if c.Broker.ExchangeName == "" {
 		return errors.New("config: Broker.ExchangeName must not be empty")
+	}
+	if c.Broker.AuthExchangeName == c.Broker.ExchangeName {
+		return errors.New("config: Broker.AuthExchangeName must differ from Broker.ExchangeName")
 	}
 	if c.Broker.ConsumeQueue == "" {
 		return errors.New("config: Broker.ConsumeQueue must not be empty")
